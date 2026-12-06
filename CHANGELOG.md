@@ -2,6 +2,60 @@
 
 版本号规则：`主版本.次版本.修订号`。主版本变代表界面或数据格式不兼容，次版本变代表新增功能，修订号变代表修复。
 
+## 1.8.1 · 12 月 7 日
+
+**修一个让 23 个常用软件卸不掉的 bug。**
+
+**问题**
+
+用户在管理员身份下点「卸载」，报：
+
+```
+调用卸载失败: 无法对参数"ArgumentList"执行参数验证。
+参数为 Null 或空。请提供一个不为 Null 或空的参数，然后重试该命令。
+```
+
+**根因**
+
+`Start-Process -ArgumentList $argline` 里的 `$argline` 来自
+UninstallString 的正则捕获组。很多程序登记的卸载命令是**纯 exe 无参数**
+（如 `"C:\App\uninstall.exe"`），此时捕获组是**空串**，
+而 PowerShell 对 `-ArgumentList ''` 会直接抛参数验证异常。
+
+实测本机有 **23 个**这种项：7-Zip、Git、Steam、QQ、火绒、PotPlayer、
+MSI Afterburner、RivaTuner、雷电模拟器、Clash Verge、Naraka、AntiCheatExpert 等。
+**修复前点这些软件的卸载按钮 100% 报错。**
+
+**修复**
+
+对照 Geek 复刻（`Core/Uninstaller.cpp:138`）的做法：
+`sei.lpParameters = params.IsEmpty() ? nullptr : params` —— 空就传 null，不传空串。
+
+我们等价实现：**有参数才传 `-ArgumentList`，没参数就不带这个开关**。
+
+同类 bug 一并修掉（全项目扫描）：
+- `edgetool.ps1` Edge 卸载，完全相同的 bug
+- `tools.ps1` 两处（`$rest` 可能是显式空数组 `@()`、`$extra` 可能是 `$null`）
+
+**新增静态防护**
+
+`tools/check-argumentlist.ps1`：只做确定性判定（`@()` / `''` / `$null` / `$Matches[N]`），
+固定字面量数组进白名单，避免误报。
+自证有效：把修复回退后立刻报 `ARGUMENTLIST-CHECK-FAILED 1 处确定风险`。
+
+**实测**
+
+| 写法 | 结果 |
+| --- | --- |
+| 修复前 `-ArgumentList ''` | 崩了（ArgumentList 验证失败） |
+| 修复后 | 成功启动 |
+
+**验证**：静态检查 17 项全过、全量回归 111 项、打包版 e2e 全过。
+
+**诚实标注**：只验证了「命令能启动」，没验证「卸干净」（卸载是破坏性操作，不能拿真软件试）。
+
+---
+
 ## 1.8.0 · 12 月 7 日
 
 从 1.7.0 到这一版，一共 30 多个 beta 迭代。
