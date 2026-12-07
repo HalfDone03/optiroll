@@ -2,6 +2,63 @@
 
 版本号规则：`主版本.次版本.修订号`。主版本变代表界面或数据格式不兼容，次版本变代表新增功能，修订号变代表修复。
 
+## 1.8.2 · 12 月 7 日
+
+**卸载按 Geek 原样复刻 —— 上一版我只修好了一半。**
+
+**上一版没修好**
+
+用户在新报错包里给出 1.8.1 的记录：
+
+```
+2026-12-07T00:03:51 | 1.8.1 | apps.uninstall | toolbox | 3628ms | 管理员=True
+调用卸载失败: 由于出现以下错误，无法运行此命令:
+指定的可执行文件不是此操作系统平台的有效应用程序。
+```
+
+- 1.8.0 的 `ArgumentList 验证失败` → 已修
+- **1.8.1 的「不是有效应用程序」→ 是我修法引入的**
+
+**根因：我自己拆命令拆错了**
+
+原来的做法是用正则把 `UninstallString` 拆成 `$exe` + `$argline`，再 `Start-Process -FilePath $exe`。三个致命点：
+
+1. 自己拆 exe —— `MsiExec.exe /X{GUID}`、`rundll32`、带环境变量的路径都会拆错
+2. 加了 `Test-Path` 判存在 —— 误判
+3. `-FilePath` 要求精确 exe 路径，含参数就被当成路径 → 报「不是有效应用程序」
+
+**按 Geek 真源码复刻**
+
+Geek（`Uninstaller.cpp:49` + `MainDlgCommands.cpp:100-130`）：
+
+```cpp
+CString cmd = it->uninstallString;      // 整串，不拆
+RunAndWait(cmd, 5000);                  // CreateProcessW(nullptr, cmd, ...)
+if (!r.started)
+    ShellOpenElevated(L"cmd.exe", L"/c " + cmd, ...);   // 失败回退提权
+```
+
+**它从不拆 exe 和参数，也不 Test-Path 判存在。**
+
+我们的等价实现（PowerShell 无法直调 CreateProcessW）：整串交给 `cmd.exe /c`，失败再用 `-Verb RunAs` 重试。
+
+**实测四类真实命令**
+
+| 类型 | 样本 | 结果 |
+| --- | --- | --- |
+| 纯 exe 无参数 | 火绒 | PID=13780 |
+| exe + 参数 | PawnIO | PID=5928 |
+| msiexec | VC++ 2013 | PID=13016 |
+| 带空格路径 | 7-Zip | PID=8088 |
+
+**4/4 成功启动，0 次「不是有效应用程序」。**
+
+同类问题也修了 `edgetool.ps1`（Edge 卸载）。
+
+**诚实标注**：只验证了「进程能创建成功」，不等待完成、不真卸载任何软件；Win10 未实机验证。
+
+---
+
 ## 1.8.1 · 12 月 7 日
 
 **修一个让 23 个常用软件卸不掉的 bug。**
