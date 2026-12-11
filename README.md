@@ -2,7 +2,7 @@
 
 <img src="docs/icon.png" alt="OptiRoll" width="140" />
 
-# OptiRoll · HalfDone 1.8.5
+# OptiRoll · HalfDone
 
 **把 Windows 上散落各处的优化开关，收进一个能撤销的界面。**
 
@@ -10,6 +10,8 @@
 每项改动都留回滚记录，危险的先弹确认，能进回收站的绝不直接删。
 
 [![最新版本](https://img.shields.io/github/v/release/HalfDone03/optiroll?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2ea043)](https://github.com/HalfDone03/optiroll/releases/latest) [![下载量](https://img.shields.io/github/downloads/HalfDone03/optiroll/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2f81f7)](https://github.com/HalfDone03/optiroll/releases) [![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%20%2F%2011-0078D4)](https://github.com/HalfDone03/optiroll) [![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-%E4%B8%93%E6%9C%89-f4c430)](LICENSE)
+
+简体中文 · [English](docs/README.en.md)
 
 <br />
 
@@ -43,6 +45,7 @@ OptiRoll 的做法不一样：
 ## 界面
 
 <table>
+<tbody>
 <tr>
 <td width="50%"><img src="docs/home.png" alt="总览" /><br /><sub><b>总览</b> · 整机状态与常用入口</sub></td>
 <td width="50%"><img src="docs/clean.png" alt="清理与空间" /><br /><sub><b>清理与空间</b> · 20 类垃圾 / 应用缓存 / 磁盘分析</sub></td>
@@ -55,6 +58,7 @@ OptiRoll 的做法不一样：
 <td><img src="docs/fan.png" alt="风扇调速" /><br /><sub><b>风扇调速</b> · 档位与自定义曲线</sub></td>
 <td><img src="docs/advtweak.png" alt="进阶调节" /><br /><sub><b>进阶调节</b> · 电源逐项 / 长路径 / UTC</sub></td>
 </tr>
+</tbody>
 </table>
 
 ## 功能
@@ -71,11 +75,10 @@ OptiRoll 的做法不一样：
 
 | 入口 | 内容 |
 | --- | --- |
-| 优化与精简 | 一键优化 · 系统优化 · 深度优化 · 系统精简 |
+| 优化与精简 | 一键优化 · 系统优化 · 深度优化 · 系统精简 · 电源 · 隐私 |
 | 延迟优化 | 系统 / 网络 / 键鼠延迟，逐项可还原 |
 | 进阶调节 | 显卡 MPO / VRR / HAGS · 电源逐项 · 长路径 / UTC / 现代待机 |
 | 更多开关 | 触摸键盘 · 隐私遥测 · 搜索 · 升级 · 界面，共 76 项 |
-| 电源 | 电源方案切换 · 按本机硬件推荐 |
 
 ### 显卡与游戏
 
@@ -141,7 +144,7 @@ OptiRoll 的做法不一样：
 | `OptiRoll-<版本>-portable.exe` | **便携版**，双击就跑，不写注册表、不进开始菜单，退出自动清临时目录 | 想试一下、或放 U 盘里带走 |
 | `OptiRoll-<版本>-setup.exe` | **安装版**，按向导装，可选开机启动 | 长期用、希望有开始菜单快捷方式 |
 
-当前版本：**1.8.5**
+**第一次用？看 [使用说明](docs/使用说明.md)** —— 从安装到每个页面怎么用，都写清楚了。
 
 ## 权限
 
@@ -215,10 +218,28 @@ Win11 专属的功能（比如任务栏「结束任务」、Copilot、节能模�
 
 程序里「设置 → 检查更新」会读本仓库的 Releases，按版本号逐段比较后提示。
 
-各版本改动见 [CHANGELOG.md](CHANGELOG.md)。
+| 想知道什么 | 看哪里 |
+| --- | --- |
+| 每个正式版改了什么（摘要） | [版本历史](docs/Release-History.md) |
+| 逐条完整日志（含测试版） | [CHANGELOG](CHANGELOG.md) |
+
+## 开源计划
+
+OptiRoll 目前闭源分发。等核心功能稳定、代码整理到可以对外公开的整洁度之后，
+会考虑开源 —— 届时会在这里和 Releases 里公告。
+
+在那之前，源码不开源，但你可以放心：程序不驻留后台、不上传数据，所有行为都能在
+「运行日志」里看到。
 
 ## 说明
 
 本工具直接修改系统设置，误用有风险。请用于你自己的机器。
 
-本软件为专有软件，不开源，保留所有权利。详见 [LICENSE](LICENSE)。
+本软件的界面设计、交互逻辑、执行器、撤销机制与全部文档均为原创实现。
+详见 [LICENSE](LICENSE)。
+
+---
+
+<div align="center">
+<sub>问题、建议、bug：3494384883@qq.com</sub>
+</div>
