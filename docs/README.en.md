@@ -148,7 +148,7 @@ Get the latest from [Releases](https://github.com/HalfDone03/optiroll/releases/l
 | `OptiRoll-<version>-portable.exe` | **Portable** — runs on double-click, writes nothing to the registry, not in the Start menu, cleans its temp folder on exit | Trying it out, or carrying it on a USB drive |
 | `OptiRoll-<version>-setup.exe` | **Installer** — guided setup, optional run-at-startup | Long-term use with a Start menu shortcut |
 
-**First time?** Read the [usage guide](使用说明.md) (Simplified Chinese) — it covers install through every page.
+**First time?** Read the [usage guide](../使用说明.md) (Simplified Chinese) — it covers install through every page.
 
 ## Permissions
 
