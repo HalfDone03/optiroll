@@ -9,6 +9,8 @@
 优化 · 清理 · 诊断 · 驱动 · 灯效 —— 88 个功能页收在一个程序里。<br />
 每项改动都留回滚记录，危险的先弹确认，能进回收站的绝不直接删。
 
+**软件官网**：[https://www.halfdone.top/optiroll/](https://www.halfdone.top/optiroll/)
+
 [![最新版本](https://img.shields.io/github/v/release/HalfDone03/optiroll?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2ea043)](https://github.com/HalfDone03/optiroll/releases/latest) [![下载量](https://img.shields.io/github/downloads/HalfDone03/optiroll/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2f81f7)](https://github.com/HalfDone03/optiroll/releases) [![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%20%2F%2011-0078D4)](https://github.com/HalfDone03/optiroll) [![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-%E4%B8%93%E6%9C%89-f4c430)](LICENSE)
 
 简体中文 · [English](docs/README.en.md)
